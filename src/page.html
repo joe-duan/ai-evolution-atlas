@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="从多轮对话到多智能体协作，沿时间轴浏览全球 AI 产品、技术路线与发布原文。">
+<title>全球 AI 演进图谱 · AI Evolution Atlas</title>
+<style>
+@@STYLE@@
+</style>
+</head>
+<body>
+<header id="mast">
+  <nav aria-label="项目导航">
+    <div class="signature">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <g stroke-width="1.6" transform="rotate(32 18 18)">
+          <circle cx="18" cy="18" r="15"/>
+          <ellipse cx="18" cy="18" rx="9" ry="15"/>
+          <path d="M18 3v30M3 18h30M6 9Q18 15 30 9M6 27Q18 21 30 27"/>
+        </g>
+        <circle cx="29" cy="9" r="4.5" fill="var(--red)" stroke="var(--paper)" stroke-width="1.5"/>
+      </svg>
+      <span>AI Evolution Atlas</span>
+    </div>
+    <div class="links">
+      <button id="about" aria-haspopup="dialog">收录说明</button>
+      <a download="ai-evolution-atlas.xlsx" id="download" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,@@EXCEL@@">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>资料底表</a>
+      <a href="https://github.com/joe-duan/ai-evolution-atlas" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+  <div class="wrap mast-inner">
+    <div class="intro">
+      <svg id="etching" viewBox="0 0 630 156" role="presentation" aria-hidden="true"></svg>
+      <div class="period">2022.11.30 <i></i> 2026.12.15</div>
+      <h1>全球 <em>AI</em> 演进图谱</h1>
+      <div class="stats"><span>9 家主线厂商</span><span>11 个代表产品</span><span>@@TOTAL@@ 条历史记录</span></div>
+    </div>
+    <section id="atlas" aria-label="技术演进横轴">
+      <div class="legend"><div><i></i>每列代表一个月，每点一条记录</div><span class="mobile-tip">左右滑动查看 →</span></div>
+      <div id="pan" aria-label="按时间浏览技术演进">
+        <div id="track">
+          <svg id="ruler" aria-hidden="true"></svg>
+          <div id="labels"></div>
+          <div id="phases" role="group" aria-label="技术阶段"></div>
+          <div id="nodes" role="group" aria-label="标志事件"></div>
+        </div>
+      </div>
+      <div class="annotation">
+        <div class="readout" aria-live="polite" aria-atomic="true">
+          <div class="focus-heading"><span id="focusDate"></span><strong id="focusTitle"></strong></div>
+          <p id="focusBody"></p>
+        </div>
+        <div class="actions">
+          <a id="source" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+          <button id="openRecord">查看记录 ↓</button>
+          <div class="stepper">
+            <button id="prev" aria-label="上一个标志事件"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <span id="index"></span>
+            <button id="next" aria-label="下一个标志事件"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</header>
+<div class="top"><div class="row wrap" style="padding-top:0;padding-bottom:0" id="bar"><div class="tabs"><button id="prod"><svg viewBox="0 0 24 24"><path d="M6 6v12M11 4h10M11 12h7M11 20h10"/><circle cx="6" cy="4" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="20" r="2"/></svg>产品时间轴</button><button id="tech"><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>技术路线</button></div>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" aria-label="搜索" placeholder="搜索产品、厂商或技术"></label></div></div>
+<main><section id="guide" class="guide" hidden><div class="tools"><select id="route" aria-label="技术路线"></select><b id="guideTitle"></b></div><p id="guideText"></p></section>
+<div id="years" class="years"></div>
+<div class="tools"><div class="view"><button id="best">精选</button><button id="all">全部</button></div><button class="pick" id="picker"></button><select id="kind" aria-label="事件类型"><option value="">全部类型</option></select><button id="reset" class="reset">重置</button><span class="count" id="count" aria-live="polite"></span><button id="order" class="pick"></button></div>
+<div id="list"></div><footer>AI Evolution Atlas　/　资料截至 2026 年 12 月 15 日</footer></main>
+<button id="up" hidden class="up" aria-label="返回顶部" onclick="scrollTo(0,0)">↑</button>
+<dialog id="filters" aria-label="对比厂商与产品"><div class="row"><h2>对比厂商与产品</h2><button class="close" aria-label="关闭" onclick="this.closest('dialog').close()">×</button></div><div id="checks"></div><div class="row" style="margin-top:18px"><button onclick="checks.querySelectorAll('input').forEach(x=>x.checked=false)">清空选择</button><button class="ok" id="apply">应用筛选</button></div></dialog>
+<dialog id="info" aria-labelledby="infoTitle">
+  <div class="row"><h2 id="infoTitle">收录说明</h2><button class="close" aria-label="关闭" onclick="this.closest('dialog').close()">×</button></div>
+  <p>收录 2022 年 11 月 30 日至 2026 年 12 月 15 日公开的 @@TOTAL@@ 条记录，覆盖 9 家主线厂商和 11 个代表产品。精选侧重首次亮相、能力转折和使用方式变化。</p>
+  <h3>如何读横轴</h3>
+  <p>上方按实际时间标出 12 个代表事件，点击圆点或左右箭头可逐个浏览。下方的六段代表编辑选取的技术重心，各条路线会并行发展。分界点取每段首个代表事件的日期。</p>
+  <p>横轴上方的点阵按月统计全量资料，一点对应一条记录。下方列表中的月度柱条随搜索和筛选变化。收录数量不能代表厂商实力。</p>
+  <h3>记录与来源</h3>
+  <p>每条记录按主要变化归入一条路线。技术导读和演进对照是编辑归纳。预览、正式开放和权重开放分别标明，汉字与 Token 沿用原文单位。日期沿用发布方口径，豆包早期邀测只核实到月。</p>
+  <p>网页和底表可离线使用，访问原文需要联网。部分资料链接指向持续更新的发布日志，可按日期查找。</p>
+</dialog>
+<script>
+'use strict';
+const data = @@RECORDS@@;
+const featured = @@FEATURED@@;
+const stops = @@STOPS@@;
+@@ARCHIVE@@
+@@AXIS@@
+</script>
+</body>
+</html>
