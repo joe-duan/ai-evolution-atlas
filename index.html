@@ -268,6 +268,91 @@ summary{padding:12px;gap:6px;align-items:flex-start}
 .head small{margin-left:auto}
 }
 
+#list {scroll-margin-top:90px}
+.ds-section {
+  padding:34px 0 27px;
+  border-bottom:1px solid var(--line);
+}
+.ds-heading {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:19px;
+}
+.ds-kicker {
+  color:var(--teal);
+  font:600 11px/1.5 var(--mono);
+  letter-spacing:1.4px;
+}
+.ds-heading h2 {
+  margin:5px 0 2px;
+  font:700 clamp(25px, 3vw, 36px)/1.35 var(--serif);
+}
+.ds-heading p, .ds-event p {margin:0;color:var(--dim)}
+.ds-all {
+  flex:none;
+  color:var(--teal);
+  border:1px solid var(--line);
+  padding:8px 13px;
+  border-radius:7px;
+  font-size:13px;
+}
+.ds-lead {
+  display:grid;
+  grid-template-columns:86px 1fr;
+  gap:12px;
+  padding:17px 20px;
+  background:#e9efeb;
+  border-left:3px solid var(--teal);
+  border-radius:0 8px 8px 0;
+}
+.ds-lead > span {
+  color:var(--teal);
+  font-weight:650;
+  font-size:13px;
+  padding-top:3px;
+}
+.ds-event {
+  display:grid;
+  grid-template-columns:104px minmax(0,1fr);
+  gap:14px;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+.ds-event time {color:var(--teal);padding-top:3px}
+.ds-event h3 {
+  font:600 17px/1.4 var(--serif);
+  margin:0 0 3px;
+}
+.ds-event .ds-detail {font-size:13px;margin:3px 0}
+.ds-event a {font-size:12px;color:var(--teal);text-underline-offset:3px}
+.ds-event.latest {padding:0;border:0}
+.ds-year {border-bottom:1px solid var(--line)}
+.ds-year summary {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  list-style:none;
+}
+.ds-year summary::-webkit-details-marker {display:none}
+.ds-year summary strong {font:600 20px/1.3 var(--serif)}
+.ds-year summary span {color:var(--dim);font-size:12px}
+.ds-year summary i {margin-left:auto;font-style:normal;color:var(--dim)}
+.ds-year[open] summary i {font-size:0}
+.ds-year[open] summary i::after {content:"−";font-size:16px}
+.ds-events {padding-left:14px;border-left:1px solid var(--line)}
+.ds-events .ds-event:last-child {border-bottom:0}
+@media(max-width:760px) {
+  .ds-section {padding:24px 0 18px}
+  .ds-heading {align-items:start;flex-direction:column;gap:9px}
+  .ds-lead {grid-template-columns:1fr;gap:6px;padding:12px}
+  .ds-event {grid-template-columns:1fr;gap:3px;padding:10px 0}
+  .ds-event time {padding:0}
+  .ds-events {padding-left:10px}
+}
+
 </style>
 </head>
 <body>
@@ -328,7 +413,21 @@ summary{padding:12px;gap:6px;align-items:flex-start}
 </header>
 <div class="top"><div class="row wrap" style="padding-top:0;padding-bottom:0" id="bar"><div class="tabs"><button id="prod"><svg viewBox="0 0 24 24"><path d="M6 6v12M11 4h10M11 12h7M11 20h10"/><circle cx="6" cy="4" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="20" r="2"/></svg>产品时间轴</button><button id="tech"><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>技术路线</button></div>
 <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" aria-label="搜索" placeholder="搜索产品、厂商或技术"></label></div></div>
-<main><section id="guide" class="guide" hidden><div class="tools"><select id="route" aria-label="技术路线"></select><b id="guideTitle"></b></div><p id="guideText"></p></section>
+<main>
+<section id="deepseek" class="ds-section" aria-labelledby="dsTitle">
+  <div class="ds-heading">
+    <div><div class="ds-kicker">COMPANY PROFILE · DEEPSEEK</div>
+      <h2 id="dsTitle">DeepSeek 演进专题</h2>
+      <p>从模型开放、推理训练到长任务执行，按发布日期回看关键变化。</p>
+    </div>
+    <button class="ds-all" id="dsAll">查看全部记录 ↓</button>
+  </div>
+  <div class="ds-lead">
+    <span>最新进展</span><div id="dsLatest"></div>
+  </div>
+  <div id="dsHistory"></div>
+</section>
+<section id="guide" class="guide" hidden><div class="tools"><select id="route" aria-label="技术路线"></select><b id="guideTitle"></b></div><p id="guideText"></p></section>
 <div id="years" class="years"></div>
 <div class="tools"><div class="view"><button id="best">精选</button><button id="all">全部</button></div><button class="pick" id="picker"></button><select id="kind" aria-label="事件类型"><option value="">全部类型</option></select><button id="reset" class="reset">重置</button><span class="count" id="count" aria-live="polite"></span><button id="order" class="pick"></button></div>
 <div id="list"></div><footer>AI Evolution Atlas　/　资料截至 2026 年 12 月 15 日</footer></main>
@@ -936,6 +1035,61 @@ el('openRecord').onclick = () => {
 measure();
 choose(0, false);
 new ResizeObserver(measure).observe(track);
+
+const dsNotes = {"2026-12-14":{"change":"Flash 1214 同步更新网页、App 和 API，重点提升多工具并行与电脑操作。","detail":"官方称调用方式和价格保持不变。电脑操作需要智能体框架及相应授权。官方公布的 OSWorld V2.1 83.3 分来自 82 题无网子集。","url":"https://api-docs.deepseek.com/zh-cn/news/news261214/"},"2026-11-13":{"change":"将对话应用中的搜索、文件输入和链接阅读能力开放给开发者。","detail":"服务端处理工具调用与上下文拼接。Search、Fetch、OCR、语音识别和合成也可独立调用。","url":"https://api-docs.deepseek.com/zh-cn/updates/"},"2026-10-17":{"change":"Flash 1017 优化任务耗时；同日开放自研搜索 API。","detail":"模型更新与搜索服务是两项变化。官方称 1017 改进性能与费用表现，调用名和价格保持不变。","url":"https://api-docs.deepseek.com/zh-cn/updates/"},"2026-09-10":{"change":"V4.1 Flash 正式上线，原生支持视觉理解。","detail":"新结构面向更高吞吐和更快推理。旧 Flash 与视觉实验版停止服务，旧模型名当时临时路由至 V4.1 Flash。","url":"https://api-docs.deepseek.com/zh-cn/updates/"},"2026-08-21":{"change":"V4 Flash Vision Exp 以实验模型上线 API。","detail":"视觉实验版用于结合图像和文本的任务。随后 V4.1 Flash 将视觉理解纳入正式版本。","url":"https://api-docs.deepseek.com/zh-cn/updates/"},"2026-08-13":{"change":"V4 Pro 正式版同步上线；API 原生支持 Responses 格式。","detail":"思考模式支持 low、high、max 三档强度。官方同时公布自 8 月 17 日起实施的峰谷计价调整。","url":"https://api-docs.deepseek.com/zh-cn/updates/"},"2026-07-31":{"change":"V4 Flash 正式版 API 上线公测，针对智能体任务重新后训练。","detail":"官方说明结构和尺寸与预览版一致，本次只更新 Flash API，Pro 和网页、App 当时未同步更新。","url":"https://api-docs.deepseek.com/zh-cn/updates/"},"2026-04-24":{"change":"V4 Pro 与 Flash 发布预览，扩大到百万 Token 上下文。","detail":"官方介绍压缩注意力与稀疏注意力的组合，用于降低长上下文计算和显存需求。预览与后续正式版分开记录。","url":"https://api-docs.deepseek.com/zh-cn/news/news260424/"},"2025-12-01":{"change":"V3.2 正式版同时提供思考和非思考模式。","detail":"Speciale 当时为限时服务，仅支持思考对话，未提供工具调用。其开放期限截至 12 月 15 日。","url":"https://api-docs.deepseek.com/zh-cn/updates/"},"2025-09-29":{"change":"V3.2 Exp 引入稀疏注意力，继续优化长上下文计算。","detail":"实验版同时用于聊天和推理接口。后续 12 月发布 V3.2 正式版。","url":"https://api-docs.deepseek.com/zh-cn/updates/"},"2025-08-21":{"change":"V3.1 将思考与非思考模式放进同一模型。","detail":"官方称 V3.1 思考版较 R1-0528 更快，并通过后训练改进工具使用。","url":"https://api-docs.deepseek.com/zh-cn/updates/"},"2025-05-28":{"change":"R1-0528 更新推理能力和函数调用。","detail":"官方公布 AIME 2025 的 Pass@1 从 70.0 升至 87.5；复杂问题可能使用更多 Token。","url":"https://api-docs.deepseek.com/zh-cn/updates/"},"2025-01-20":{"change":"R1 与 R1-Zero 发布，开放权重并蒸馏六款小模型。","detail":"R1 在后训练中使用强化学习。蒸馏版本让开发者可以选择更小的模型部署。","url":"https://api-docs.deepseek.com/zh-cn/news/news250120/"},"2024-12-26":{"change":"V3 发布，采用稀疏混合专家架构。","detail":"官方公布总参数 671B，每次激活约 37B，训练使用 14.8T Token。","url":"https://api-docs.deepseek.com/news/news1226/"}};
+// Editorial notes accompany the source records without changing the workbook.
+const dsRecords = data.filter(x => x.vendor === 'DeepSeek');
+const dsDates = new Map();
+for (const row of dsRecords) {
+  if (!dsDates.has(row.date)) dsDates.set(row.date, []);
+  dsDates.get(row.date).push(row);
+}
+const dsYears = new Map();
+for (const [date, rows] of [...dsDates].reverse()) {
+  const year = date.slice(0, 4);
+  if (!dsYears.has(year)) dsYears.set(year, []);
+  dsYears.get(year).push({date, rows});
+}
+
+function dsEvent(date, rows, latest = false) {
+  const note = dsNotes[date];
+  const names = rows.map(r => r.product).join(' · ');
+  const change = note?.change || rows.map(r => r.event).join(' ');
+  const detail = note?.detail || rows.map(r => r.impact).join(' ');
+  const url = note?.url || rows[0].url;
+  return '<article class="ds-event' + (latest ? ' latest' : '') + '">' +
+    '<time datetime="' + date + '">' + date.replaceAll('-', '.') + '</time>' +
+    '<div class="ds-event-body"><h3>' + esc(names) + '</h3><p>' + esc(change) + '</p>' +
+    '<p class="ds-detail">' + esc(detail) + '</p><a href="' + esc(url) +
+    '" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></div></article>';
+}
+const dsRecent = dsYears.get('2026') || [];
+if (dsRecent.length) {
+  const first = dsRecent[0];
+  el('dsLatest').innerHTML = dsEvent(first.date, first.rows, true);
+}
+const dsHistory = el('dsHistory');
+for (const [year, events] of dsYears) {
+  const rest = year === '2026' ? events.slice(1) : events;
+  if (!rest.length) continue;
+  const group = document.createElement('details');
+  group.className = 'ds-year';
+  const n = rest.reduce((sum, item) => sum + item.rows.length, 0);
+  group.innerHTML = '<summary><strong>' + year + '</strong><span>' + n +
+    ' 条记录</span><i aria-hidden="true">＋</i></summary><div class="ds-events">' +
+    rest.map(item => dsEvent(item.date, item.rows)).join('') + '</div>';
+  // The latest year opens with the page so recent changes stay visible.
+  group.open = year === '2026';
+  dsHistory.append(group);
+}
+el('dsAll').textContent = '查看全部 ' + dsRecords.length + ' 条 ↓';
+el('dsAll').onclick = () => {
+  viewMode(false);
+  picks = ['DeepSeek'];
+  reverse = true;
+  draw();
+  el('list').scrollIntoView({block: 'start'});
+};
 
 </script>
 </body>

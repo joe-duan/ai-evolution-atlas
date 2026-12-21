@@ -67,7 +67,21 @@
 </header>
 <div class="top"><div class="row wrap" style="padding-top:0;padding-bottom:0" id="bar"><div class="tabs"><button id="prod"><svg viewBox="0 0 24 24"><path d="M6 6v12M11 4h10M11 12h7M11 20h10"/><circle cx="6" cy="4" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="20" r="2"/></svg>产品时间轴</button><button id="tech"><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>技术路线</button></div>
 <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" aria-label="搜索" placeholder="搜索产品、厂商或技术"></label></div></div>
-<main><section id="guide" class="guide" hidden><div class="tools"><select id="route" aria-label="技术路线"></select><b id="guideTitle"></b></div><p id="guideText"></p></section>
+<main>
+<section id="deepseek" class="ds-section" aria-labelledby="dsTitle">
+  <div class="ds-heading">
+    <div><div class="ds-kicker">COMPANY PROFILE · DEEPSEEK</div>
+      <h2 id="dsTitle">DeepSeek 演进专题</h2>
+      <p>从模型开放、推理训练到长任务执行，按发布日期回看关键变化。</p>
+    </div>
+    <button class="ds-all" id="dsAll">查看全部记录 ↓</button>
+  </div>
+  <div class="ds-lead">
+    <span>最新进展</span><div id="dsLatest"></div>
+  </div>
+  <div id="dsHistory"></div>
+</section>
+<section id="guide" class="guide" hidden><div class="tools"><select id="route" aria-label="技术路线"></select><b id="guideTitle"></b></div><p id="guideText"></p></section>
 <div id="years" class="years"></div>
 <div class="tools"><div class="view"><button id="best">精选</button><button id="all">全部</button></div><button class="pick" id="picker"></button><select id="kind" aria-label="事件类型"><option value="">全部类型</option></select><button id="reset" class="reset">重置</button><span class="count" id="count" aria-live="polite"></span><button id="order" class="pick"></button></div>
 <div id="list"></div><footer>AI Evolution Atlas　/　资料截至 2026 年 12 月 15 日</footer></main>
@@ -90,6 +104,8 @@ const featured = @@FEATURED@@;
 const stops = @@STOPS@@;
 @@ARCHIVE@@
 @@AXIS@@
+const dsNotes = @@DSNOTES@@;
+@@DEEPSEEK@@
 </script>
 </body>
 </html>

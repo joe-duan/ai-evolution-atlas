@@ -1,0 +1,72 @@
+{
+  "2026-12-14": {
+    "change": "Flash 1214 同步更新网页、App 和 API，重点提升多工具并行与电脑操作。",
+    "detail": "官方称调用方式和价格保持不变。电脑操作需要智能体框架及相应授权。官方公布的 OSWorld V2.1 83.3 分来自 82 题无网子集。",
+    "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/"
+  },
+  "2026-11-13": {
+    "change": "将对话应用中的搜索、文件输入和链接阅读能力开放给开发者。",
+    "detail": "服务端处理工具调用与上下文拼接。Search、Fetch、OCR、语音识别和合成也可独立调用。",
+    "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+  },
+  "2026-10-17": {
+    "change": "Flash 1017 优化任务耗时；同日开放自研搜索 API。",
+    "detail": "模型更新与搜索服务是两项变化。官方称 1017 改进性能与费用表现，调用名和价格保持不变。",
+    "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+  },
+  "2026-09-10": {
+    "change": "V4.1 Flash 正式上线，原生支持视觉理解。",
+    "detail": "新结构面向更高吞吐和更快推理。旧 Flash 与视觉实验版停止服务，旧模型名当时临时路由至 V4.1 Flash。",
+    "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+  },
+  "2026-08-21": {
+    "change": "V4 Flash Vision Exp 以实验模型上线 API。",
+    "detail": "视觉实验版用于结合图像和文本的任务。随后 V4.1 Flash 将视觉理解纳入正式版本。",
+    "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+  },
+  "2026-08-13": {
+    "change": "V4 Pro 正式版同步上线；API 原生支持 Responses 格式。",
+    "detail": "思考模式支持 low、high、max 三档强度。官方同时公布自 8 月 17 日起实施的峰谷计价调整。",
+    "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+  },
+  "2026-07-31": {
+    "change": "V4 Flash 正式版 API 上线公测，针对智能体任务重新后训练。",
+    "detail": "官方说明结构和尺寸与预览版一致，本次只更新 Flash API，Pro 和网页、App 当时未同步更新。",
+    "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+  },
+  "2026-04-24": {
+    "change": "V4 Pro 与 Flash 发布预览，扩大到百万 Token 上下文。",
+    "detail": "官方介绍压缩注意力与稀疏注意力的组合，用于降低长上下文计算和显存需求。预览与后续正式版分开记录。",
+    "url": "https://api-docs.deepseek.com/zh-cn/news/news260424/"
+  },
+  "2025-12-01": {
+    "change": "V3.2 正式版同时提供思考和非思考模式。",
+    "detail": "Speciale 当时为限时服务，仅支持思考对话，未提供工具调用。其开放期限截至 12 月 15 日。",
+    "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+  },
+  "2025-09-29": {
+    "change": "V3.2 Exp 引入稀疏注意力，继续优化长上下文计算。",
+    "detail": "实验版同时用于聊天和推理接口。后续 12 月发布 V3.2 正式版。",
+    "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+  },
+  "2025-08-21": {
+    "change": "V3.1 将思考与非思考模式放进同一模型。",
+    "detail": "官方称 V3.1 思考版较 R1-0528 更快，并通过后训练改进工具使用。",
+    "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+  },
+  "2025-05-28": {
+    "change": "R1-0528 更新推理能力和函数调用。",
+    "detail": "官方公布 AIME 2025 的 Pass@1 从 70.0 升至 87.5；复杂问题可能使用更多 Token。",
+    "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+  },
+  "2025-01-20": {
+    "change": "R1 与 R1-Zero 发布，开放权重并蒸馏六款小模型。",
+    "detail": "R1 在后训练中使用强化学习。蒸馏版本让开发者可以选择更小的模型部署。",
+    "url": "https://api-docs.deepseek.com/zh-cn/news/news250120/"
+  },
+  "2024-12-26": {
+    "change": "V3 发布，采用稀疏混合专家架构。",
+    "detail": "官方公布总参数 671B，每次激活约 37B，训练使用 14.8T Token。",
+    "url": "https://api-docs.deepseek.com/news/news1226/"
+  }
+}

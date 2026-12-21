@@ -43,6 +43,8 @@ def build():
         "STOPS": js(stops),
         "ARCHIVE": read(SRC / "archive.js"),
         "AXIS": read(SRC / "axis.js"),
+        "DSNOTES": js(json.loads(read(SRC / "deepseek-notes.json"))),
+        "DEEPSEEK": read(SRC / "deepseek.js"),
         "TOTAL": str(len(records)),
     }
     return re.sub(r"@@([A-Z]+)@@", lambda m: content[m[1]], read(SRC / "page.html"))
